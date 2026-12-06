@@ -31,6 +31,18 @@ npm run build   # type-check and write site/app.js, tts-worker.js, mp3-worker.js
 
 `site/` is the whole deployable site (GitHub Pages, Cloudflare Pages, Netlify…).
 
+On Linux x64, installing runs a script in `onnxruntime-node` (pulled in by
+kokoro-js, not used by the site) that downloads a CUDA GPU binary from GitHub.
+If that download is blocked or not wanted, skip it:
+
+```bash
+ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
+# or, skipping all install scripts:
+npm ci --ignore-scripts
+```
+
+macOS and Windows installs are not affected.
+
 ## Layout
 
 - `src/core/` — no DOM, shared with the Obsidian plugin (obsidian-pgn-speak copies it with `npm run sync-core`)
